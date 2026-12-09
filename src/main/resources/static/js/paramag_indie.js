@@ -730,7 +730,7 @@ $(document).ready(function () {
                         <span id="profile${profileCount}-name">Profile ${profileCount}</span>
                         <span class="editable-profile-name" data-profile="profile${profileCount}">Edit</span>
                         <div class="dropdown-label">
-                            <select class="custom-select">
+                            <select class="custom-select" disabled>
                                 <option value="R1" selected>R1</option>
                                 <option value="R2" disabled>R2</option>
                             </select>

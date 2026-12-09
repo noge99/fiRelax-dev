@@ -647,11 +647,12 @@ $(document).ready(function () {
                 </div>
                 <div id="zfsGTensorParams-${profileId}"></div>
         
+                ${FLORENCE_VARIANT === "modflorence" ? "" : `
                 <div class="form-check mt-2">
                     <input type="checkbox" class="form-check-input zfsOpt" id="zfsHyperfineChk-${profileId}">
                     <label class="form-check-label" for="zfsHyperfineChk-${profileId}">Hyperfine coupling</label>
                 </div>
-                <div id="zfsHyperfineParams-${profileId}"></div>
+                <div id="zfsHyperfineParams-${profileId}"></div>`}
     `);
 
                 // Wire checkbox handlers (profile-local)
@@ -974,7 +975,7 @@ $(document).ready(function () {
                         <span id="profile${profileCount}-name">Profile ${profileCount}</span>
                         <span class="editable-profile-name" data-profile="profile${profileCount}">Edit</span>
                         <div class="dropdown-label">
-                            <select class="custom-select">
+                            <select class="custom-select" disabled>
                                 <option value="R1" selected>R1</option>
                                 <option value="R2" disabled>R2</option>
                             </select>

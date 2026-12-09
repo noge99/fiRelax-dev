@@ -334,6 +334,10 @@ $(document).ready(function () {
                     <input type="text" class="form-control param-min" placeholder="min">
                     <input type="text" class="form-control param-max" placeholder="max">
                 </div>
+                <div class="form-check form-check-inline ms-1">
+                    <input class="form-check-input shared-checkbox" type="checkbox" id="${profileId}-q2-shared" data-param="q2">
+                    <label class="form-check-label" for="${profileId}-q2-shared">Shared</label>
+                </div>
             </div>
 
             <div class="parameter-input mb-3" data-param="tm2">
@@ -400,8 +404,13 @@ $(document).ready(function () {
                     <input type="text" class="form-control param-min" placeholder="min">
                     <input type="text" class="form-control param-max" placeholder="max">
                 </div>
+                <div class="form-check form-check-inline ms-1">
+                    <input class="form-check-input shared-checkbox" type="checkbox" id="${profileId}-r2-shared" data-param="r2">
+                    <label class="form-check-label" for="${profileId}-r2-shared">Shared</label>
+                </div>
             </div>
         `);
+            applySharedStateToProfile(profileId);
         });
 
 
@@ -678,11 +687,12 @@ $(document).ready(function () {
                 </div>
                 <div id="zfsGTensorParams-${profileId}"></div>
         
+                ${FLORENCE_VARIANT === "modflorence" ? "" : `
                 <div class="form-check mt-2">
                     <input type="checkbox" class="form-check-input zfsOpt" id="zfsHyperfineChk-${profileId}">
                     <label class="form-check-label" for="zfsHyperfineChk-${profileId}">Hyperfine coupling</label>
                 </div>
-                <div id="zfsHyperfineParams-${profileId}"></div>
+                <div id="zfsHyperfineParams-${profileId}"></div>`}
     `);
 
                 // Wire checkbox handlers (profile-local)
@@ -1020,7 +1030,7 @@ $(document).ready(function () {
                         <span id="profile${profileCount}-name">Profile ${profileCount}</span>
                         <span class="editable-profile-name" data-profile="profile${profileCount}">Edit</span>
                         <div class="dropdown-label">
-                            <select class="custom-select">
+                            <select class="custom-select" disabled>
                                 <option value="R1" selected>R1</option>
                                 <option value="R2" disabled>R2</option>
                             </select>
